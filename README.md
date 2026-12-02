@@ -8,3 +8,4 @@ See:
 - [THEORY.md](THEORY.md) — core mapping and tweaks
 - [ROATE_vs_ITHKUIL.md](ROATE_vs_ITHKUIL.md) — why ROATE is parked and how Ithkuil covers it
 - [PIPELINE.md](PIPELINE.md) — candidate extraction → expansion → projection pipeline
+- [TODO.md](TODO.md) — current extension path (Ithkuil 4 → 5b)
