@@ -10,9 +10,9 @@ Pulled from the ROATE spec (ikitaku_roate_spec-1.md). These are the features ROA
 - **`Σ`** (Structural Summation): Aggregates discrete token series or conceptual vectors into a single unified class or structural chunk.
 - **`に`** (Static Intersection Atom): Point intersection, absolute coordinate overlap, or boolean conjunction (∩ or ∧) without spatial motion or active force.
 - **`から`** (Divergence Origin Atom): Exact origin boundary or source point of a physical or logical vector breakout.
-- **Math operators** (`+`, `-`, `*`, `/`, `=`, `XOR`): Absolute logical boundaries for attribute modification. Treated as first-class atoms.
+- **First-class math support**: Math and logic operators (`+`, `-`, `*`, `/`, `=`, `XOR`, and by extension the rest of the arithmetic/relational set) were intended as native language-level atoms, not adjuncts or external notation. They act as absolute logical boundaries for attribute modification and are stored directly as the `kind` field on edges in the ikitaku graph. This is structural: a math expression is a first-class composition inside the language, not a quoted string or separate mode.
 
-## Structural translation matrix (ROATE-specific)**
+## Structural translation matrix (ROATE-specific)
 
 ROATE splits spatial vs cognitive routing explicitly:
 
@@ -40,7 +40,7 @@ ROATE splits spatial vs cognitive routing explicitly:
 1. Explicit physical-vs-cognitive routing split on the same particles (ROATE's `の` vs `Δ` prefix).
 2. Freely composable single-symbol state-change operator (`Δ` + trailing verb) that works on arbitrary roots without choosing a dedicated motion or change-of-state root.
 3. Lightweight non-slot composition for the atomic particles themselves.
-4. First-class math/logic atoms treated as edge kinds in the graph (kind field in ikitaku_edge_t).
+4. **First-class math/logic support as language structure**: operators are native atoms that can appear in the same composition stream as spatial/cognitive particles and are stored as edge kinds. Ithkuil treats most pure math as adjuncts or root-based rather than as a closed first-class operator set inside the morphology.
 5. Mandatory locked alias expansion for light verbs before any further processing.
 
 These are the concrete differences to consider when extending Ithkuil 4 toward 5b.
