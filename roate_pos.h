@@ -6,7 +6,8 @@
  * Every logical distinction is an explicit atom. Formulas are compositions
  * of primitive operators + roles + frames; there are no hidden verb types.
  *
- * Locked 2026-12-02.
+ * Updated 2026-12-02: added quant, negation, modality, aspect, similarity,
+ * and existence-bound primitives (mild adaptation).
  */
 
 #ifndef ROATE_POS_H
@@ -21,23 +22,24 @@ typedef enum {
     ROATE_ATOM_ENTITY = 0,        /* variable / attribute bundle (noun, pronoun alias) */
     ROATE_ATOM_HAS_ATTR,          /* explicit attachment: X possesses property Y */
     ROATE_ATOM_PROPERTY,          /* content of an attachment or constraint */
-    ROATE_ATOM_PRIMITIVE,         /* formula primitive (CHANGE, BE, FROM, AT, …) */
+    ROATE_ATOM_PRIMITIVE,         /* formula primitive */
     ROATE_ATOM_ROLE,              /* participant function */
     ROATE_ATOM_ARRANGEMENT,       /* composition / relational operator */
-    ROATE_ATOM_FRAME,             /* scope, force, claim, spatiotemporal wrapper */
-    ROATE_ATOM_OPERATOR,          /* first-class math / logic atom */
+    ROATE_ATOM_FRAME,             /* scope, force, claim, spatiotemporal, modality wrapper */
+    ROATE_ATOM_OPERATOR,          /* first-class math / logic atom (includes NOT) */
+    ROATE_ATOM_QUANT,             /* quantification / number / part / kind */
     ROATE_ATOM_COUNT
 } RoateAtomClass;
 
-/* Property mode (how a PROPERTY attaches or applies) */
+/* Property mode */
 typedef enum {
-    ROATE_PROP_STATIC = 0,        /* inherent or current-state */
-    ROATE_PROP_CAPABILITY,        /* capacity */
-    ROATE_PROP_MANNER,            /* during execution */
+    ROATE_PROP_STATIC = 0,
+    ROATE_PROP_CAPABILITY,
+    ROATE_PROP_MANNER,
     ROATE_PROP_COUNT
 } RoatePropertyMode;
 
-/* Primitive operators that compose into formulas (closed starter set) */
+/* Primitive operators (closed) */
 typedef enum {
     ROATE_PRIM_BE = 0,            /* stative / existential / identity */
     ROATE_PRIM_CHANGE,            /* state or magnitude transform */
@@ -48,8 +50,24 @@ typedef enum {
     ROATE_PRIM_HAVE,              /* possession (distinct from HAS_ATTR) */
     ROATE_PRIM_PERCEIVE,          /* sensory / cognitive reception */
     ROATE_PRIM_TRANSFER,          /* movement of possession or location */
+    ROATE_PRIM_CREATE,            /* come into existence / on_created (born, make) */
+    ROATE_PRIM_END,               /* cease to exist / reverse of CREATE (die, destroy) */
+    ROATE_PRIM_SAY,               /* speech / quotation act */
+    ROATE_PRIM_LIKE,              /* similarity / comparison base */
     ROATE_PRIM_COUNT
 } RoatePrimitive;
+
+/* Quantification values */
+typedef enum {
+    ROATE_QUANT_ONE = 0,
+    ROATE_QUANT_SOME,
+    ROATE_QUANT_ALL,
+    ROATE_QUANT_MUCH,
+    ROATE_QUANT_LITTLE,
+    ROATE_QUANT_PART,
+    ROATE_QUANT_KIND,
+    ROATE_QUANT_COUNT
+} RoateQuant;
 
 /* Semantic roles (closed) */
 typedef enum {
@@ -77,18 +95,39 @@ typedef enum {
     ROATE_ARR_COUNT
 } RoateArrangementKind;
 
-/* Frame types (High ROATE must be able to mark these) */
+/* Frame types */
 typedef enum {
-    ROATE_FRAME_NONE = 0,         /* plain assertion; still explicit in High */
+    ROATE_FRAME_NONE = 0,
     ROATE_FRAME_IMPERATIVE,
     ROATE_FRAME_INTERROGATIVE,
-    ROATE_FRAME_EVIDENTIAL,       /* pairs with evidential value */
-    ROATE_FRAME_SPATIOTEMPORAL,   /* now, away, during, before, … */
-    ROATE_FRAME_CLAIM,            /* residual / confidence / source */
+    ROATE_FRAME_EVIDENTIAL,
+    ROATE_FRAME_SPATIOTEMPORAL,
+    ROATE_FRAME_CLAIM,
+    ROATE_FRAME_MODALITY,         /* can / must / maybe / want */
+    ROATE_FRAME_ASPECT,           /* ongoing / completed / starting / repeated */
     ROATE_FRAME_COUNT
 } RoateFrame;
 
-/* Evidential / claim-status values (attach to FRAME_EVIDENTIAL or FRAME_CLAIM) */
+/* Modality values (for FRAME_MODALITY) */
+typedef enum {
+    ROATE_MOD_CAN = 0,            /* ability / possibility */
+    ROATE_MOD_MUST,               /* necessity */
+    ROATE_MOD_MAYBE,              /* epistemic possibility */
+    ROATE_MOD_WANT,               /* desire */
+    ROATE_MOD_COUNT
+} RoateModality;
+
+/* Aspect values (for FRAME_ASPECT) */
+typedef enum {
+    ROATE_ASP_ONGOING = 0,
+    ROATE_ASP_COMPLETED,
+    ROATE_ASP_STARTING,
+    ROATE_ASP_REPEATED,
+    ROATE_ASP_HABITUAL,
+    ROATE_ASP_COUNT
+} RoateAspect;
+
+/* Evidential values */
 typedef enum {
     ROATE_EVID_DIRECT = 0,
     ROATE_EVID_INFERRED,
@@ -97,6 +136,18 @@ typedef enum {
     ROATE_EVID_UNKNOWN,
     ROATE_EVID_COUNT
 } RoateEvidential;
+
+/* Core operators (includes negation) */
+typedef enum {
+    ROATE_OP_NOT = 0,
+    ROATE_OP_AND,
+    ROATE_OP_OR,
+    ROATE_OP_ADD,
+    ROATE_OP_SUB,
+    ROATE_OP_MUL,
+    ROATE_OP_EQ,
+    ROATE_OP_COUNT
+} RoateOperator;
 
 #ifdef __cplusplus
 }
