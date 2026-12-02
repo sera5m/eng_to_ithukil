@@ -1,2 +1,10 @@
 # eng_to_ithukil
-English → structured concepts → (extended) New Ithkuil mapping theory and conversion notes for ikitaku-style representation.
+
+Theory and working notes for mapping English surface forms back to structured concepts, then into (an extension of) New Ithkuil, for use as a lower-entropy intermediate toward ikitaku-style memetic / F(x)+c space.
+
+Status: theory only. Not an implementation.
+
+See:
+- [THEORY.md](THEORY.md) — core mapping and tweaks
+- [ROATE_vs_ITHKUIL.md](ROATE_vs_ITHKUIL.md) — why ROATE is parked and how Ithkuil covers it
+- [PIPELINE.md](PIPELINE.md) — candidate extraction → expansion → projection pipeline
