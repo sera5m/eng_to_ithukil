@@ -1,33 +1,86 @@
-# ROATE state and part-of-speech expansion
+# High ROATE — complete atom inventory (pure composition)
 
-Decision (2026-12-01): expand ROATE’s free-atom model to cover Ithkuil-style semantic roles, explicit attachment, and the descriptor/execution-context split as first-class states. Keep ROATE’s sequencing and English-closer noun/verb surface rather than packing into morphological slots.
+Locked 2026-12-02.
 
-## Why this direction
+High ROATE is the zero-ambiguity language of thought forms.  
+Every logical distinction is an explicit atom.  
+Formulas are compositions of primitive operators + roles + frames.  
+There are no named verb types and no hidden slots.
 
-- ROATE atoms already map directly to edge kinds in the ikitaku graph.
-- Explicit has-attribute keeps “cat that is orange and large” distinct from free-floating claims.
-- Verb split (BE vs directional DO) and property-mode split (static / capability / manner) address English collapses that even ROATE previously left light.
-- Role marking becomes a visible atom or edge kind instead of a hidden slot.
-- Pronouns remain noun aliases; prepositions remain arrangement operators.
+Low ROATE is out of scope for this document; it is only a recoverable collapse of a High form.
 
-## Enum surface (see roate_pos.h)
+## Atom classes (closed)
 
-- POS: NOUN, PRONOUN, VERB_BE, VERB_DO, DESCRIPTOR, EXEC_CONTEXT, ARRANGEMENT, ROLE, HAS_ATTR, MATH, EVIDENTIAL
-- Roles: AGENT, PATIENT, EXPERIENCER, INSTRUMENT, RECIPIENT, CONTENT, FORCE, ORIGIN, LOCUS, DIRECTION, POSSESSOR
-- Verb direction: AGENTIVE / PATIENTIVE / NEUTRAL
-- Property mode: STATIC / CAPABILITY / MANNER
-- Arrangement kind: SPATIAL / COGNITIVE / LOGICAL
+| Class | Covers (traditional surface) | Job |
+|-------|------------------------------|-----|
+| ENTITY | noun, pronoun | named variable / attribute bundle (pronoun = alias) |
+| HAS_ATTR | (invisible in English) | explicit attachment of a property to an entity |
+| PROPERTY | adjective, many adverbs | content being attached or used as constraint; carries mode |
+| PRIMITIVE | verb (via composition) | formula building block |
+| ROLE | case / thematic role | participant function |
+| ARRANGEMENT | preposition, some conjunctions | how pieces are composed |
+| FRAME | mood, tense scope, evidential, bounds | wrapper (force, time, claim status) |
+| OPERATOR | math / logic symbols | first-class atom in the same stream |
 
-## Example (has-attribute + roles)
+## Property modes
 
-English: “that orange big cat runs fast”
+- STATIC — inherent or current-state property
+- CAPABILITY — capacity
+- MANNER — during execution
 
-ROATE sketch:  
-cat [HAS_ATTR] (orange DESCRIPTOR STATIC + large DESCRIPTOR STATIC)  
-[ROLE AGENT] runs VERB_DO AGENTIVE [EXEC_CONTEXT MANNER] fast
+## Primitive operators (starter closed set)
 
-The attachment atom and the role/execution-context atoms are visible; nothing is packed into a single formative.
+BE, CHANGE, CAUSE, FROM, TO, AT, HAVE, PERCEIVE, TRANSFER
+
+A formula is any well-formed composition of these with roles and frames.  
+No additional “verb type” layer exists.
+
+## Roles (closed)
+
+AGENT, PATIENT, EXPERIENCER, INSTRUMENT, RECIPIENT, CONTENT, FORCE,  
+ORIGIN, LOCUS, DIRECTION, POSSESSOR, BENEFICIARY, STIMULUS
+
+## Frames (High ROATE must be able to mark)
+
+NONE (plain assertion — still explicit), IMPERATIVE, INTERROGATIVE,  
+EVIDENTIAL, SPATIOTEMPORAL, CLAIM
+
+## Evidential values
+
+DIRECT, INFERRED, REPORTED, HYPOTHESIZED, UNKNOWN
+
+## Composition rules (High)
+
+1. An ENTITY may receive zero or more HAS_ATTR + PROPERTY pairs.
+2. A formula is a composition of one or more PRIMITIVEs, each able to take ROLEs.
+3. Any formula or whole composition may be wrapped by one or more FRAMEs.
+4. ARRANGEMENT and OPERATOR atoms may appear anywhere a relation or math step is required.
+5. Nothing is optional in High ROATE. If a distinction is logically present it must be an atom.
+
+## Examples
+
+**“the orange cat”**  
+cat ENTITY  
+HAS_ATTR  
+orange PROPERTY STATIC
+
+**“the temperature rises from sunrise and peaks at 1430”**  
+temperature ENTITY  
+CHANGE (+)  
+FROM sunrise  
+AT (peak) 1430  
+(roles and any needed frames attached explicitly)
+
+**“I command you, run away now”**  
+I ENTITY ROLE AGENT  
+CAUSE  
+you ENTITY ROLE RECIPIENT  
+CHANGE (location)  
+TO away  
+FRAME IMPERATIVE  
+FRAME SPATIOTEMPORAL now
 
 ## Status
 
-Enums are the current working inventory. Further atoms (additional roles, evidential values, math operators) can be added without changing the free-sequencing model.
+This is the completed High ROATE base inventory.  
+Further primitives, roles, or frames may be added only if a new logical distinction appears that cannot be expressed by composition of the existing set.

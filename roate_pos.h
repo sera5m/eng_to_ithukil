@@ -1,18 +1,12 @@
 /*
  * roate_pos.h
- * ROATE part-of-speech, role, and state enums.
+ * High ROATE atom inventory (pure composition model).
  *
- * Free-atom composition model expanded with Ithkuil-inspired semantic roles
- * and explicit attachment. Nouns stay variables; properties attach via atoms;
- * roles and execution contexts are first-class states rather than slot values.
+ * High ROATE is the zero-ambiguity language of thought forms.
+ * Every logical distinction is an explicit atom. Formulas are compositions
+ * of primitive operators + roles + frames; there are no hidden verb types.
  *
- * Design notes (2026-12-01):
- * - Pronoun = noun alias
- * - Verb split: BE (stative/existential) vs DO (directional action: agentive or patientive)
- * - Adj/adv split: DESCRIPTOR (property assigner) vs EXEC_CONTEXT (manner/capability frame)
- * - Preposition = arrangement operator (subtype of relational descriptor)
- * - Role marking is mandatory and explicit
- * - Has-attribute atom keeps "cat that is orange" distinct from free-floating claims
+ * Locked 2026-12-02.
  */
 
 #ifndef ROATE_POS_H
@@ -22,61 +16,87 @@
 extern "C" {
 #endif
 
-/* Primary part-of-speech / atom class */
+/* Core atom classes (closed) */
 typedef enum {
-    ROATE_POS_NOUN = 0,           /* variable: named attribute bundle */
-    ROATE_POS_PRONOUN,            /* noun alias */
-    ROATE_POS_VERB_BE,            /* stative / existential / "to be" */
-    ROATE_POS_VERB_DO,            /* dynamic action; directional (agent or patient) */
-    ROATE_POS_DESCRIPTOR,         /* static property assigner */
-    ROATE_POS_EXEC_CONTEXT,       /* execution context: manner, capability, frame */
-    ROATE_POS_ARRANGEMENT,        /* preposition-like relational / arrangement operator */
-    ROATE_POS_ROLE,               /* explicit semantic role marker */
-    ROATE_POS_HAS_ATTR,           /* attachment atom: X has-attribute Y */
-    ROATE_POS_MATH,               /* first-class math / logic operator */
-    ROATE_POS_EVIDENTIAL,         /* claim-status / residual entropy tag */
-    ROATE_POS_COUNT
-} RoatePOS;
+    ROATE_ATOM_ENTITY = 0,        /* variable / attribute bundle (noun, pronoun alias) */
+    ROATE_ATOM_HAS_ATTR,          /* explicit attachment: X possesses property Y */
+    ROATE_ATOM_PROPERTY,          /* content of an attachment or constraint */
+    ROATE_ATOM_PRIMITIVE,         /* formula primitive (CHANGE, BE, FROM, AT, …) */
+    ROATE_ATOM_ROLE,              /* participant function */
+    ROATE_ATOM_ARRANGEMENT,       /* composition / relational operator */
+    ROATE_ATOM_FRAME,             /* scope, force, claim, spatiotemporal wrapper */
+    ROATE_ATOM_OPERATOR,          /* first-class math / logic atom */
+    ROATE_ATOM_COUNT
+} RoateAtomClass;
 
-/* Semantic roles (Ithkuil-inspired, stored as edge kind or role atom) */
+/* Property mode (how a PROPERTY attaches or applies) */
 typedef enum {
-    ROATE_ROLE_AGENT = 0,         /* initiates act that changes a patient */
-    ROATE_ROLE_PATIENT,           /* undergoes change of state */
-    ROATE_ROLE_EXPERIENCER,       /* unwilled affective / sensory experience */
-    ROATE_ROLE_INSTRUMENT,        /* means / tool */
-    ROATE_ROLE_RECIPIENT,         /* intended receiver of transfer */
-    ROATE_ROLE_CONTENT,           /* non-changing theme / participant */
-    ROATE_ROLE_FORCE,             /* inanimate cause */
-    ROATE_ROLE_ORIGIN,            /* source / from */
-    ROATE_ROLE_LOCUS,             /* static location / at */
-    ROATE_ROLE_DIRECTION,         /* toward / heading */
-    ROATE_ROLE_POSSESSOR,         /* has alienable or inalienable possession */
-    ROATE_ROLE_COUNT
-} RoateRole;
-
-/* Directionality for ROATE_POS_VERB_DO */
-typedef enum {
-    ROATE_DIR_AGENTIVE = 0,       /* acts upon */
-    ROATE_DIR_PATIENTIVE,         /* is acted upon */
-    ROATE_DIR_NEUTRAL,
-    ROATE_DIR_COUNT
-} RoateVerbDirection;
-
-/* Property mode: distinguishes how a descriptor applies */
-typedef enum {
-    ROATE_PROP_STATIC = 0,        /* inherent or current-state property */
-    ROATE_PROP_CAPABILITY,        /* capacity ("I am fast" = can move fast) */
-    ROATE_PROP_MANNER,            /* during execution ("running fast") */
+    ROATE_PROP_STATIC = 0,        /* inherent or current-state */
+    ROATE_PROP_CAPABILITY,        /* capacity */
+    ROATE_PROP_MANNER,            /* during execution */
     ROATE_PROP_COUNT
 } RoatePropertyMode;
 
-/* Arrangement subtype (for ROATE_POS_ARRANGEMENT) */
+/* Primitive operators that compose into formulas (closed starter set) */
 typedef enum {
-    ROATE_ARR_SPATIAL = 0,        /* physical geometry / locus / trajectory */
-    ROATE_ARR_COGNITIVE,          /* abstract / state / causal */
-    ROATE_ARR_LOGICAL,            /* math / boolean / relational */
+    ROATE_PRIM_BE = 0,            /* stative / existential / identity */
+    ROATE_PRIM_CHANGE,            /* state or magnitude transform */
+    ROATE_PRIM_CAUSE,             /* initiation of change */
+    ROATE_PRIM_FROM,              /* origin / source */
+    ROATE_PRIM_TO,                /* goal / direction */
+    ROATE_PRIM_AT,                /* static locus or point */
+    ROATE_PRIM_HAVE,              /* possession (distinct from HAS_ATTR) */
+    ROATE_PRIM_PERCEIVE,          /* sensory / cognitive reception */
+    ROATE_PRIM_TRANSFER,          /* movement of possession or location */
+    ROATE_PRIM_COUNT
+} RoatePrimitive;
+
+/* Semantic roles (closed) */
+typedef enum {
+    ROATE_ROLE_AGENT = 0,
+    ROATE_ROLE_PATIENT,
+    ROATE_ROLE_EXPERIENCER,
+    ROATE_ROLE_INSTRUMENT,
+    ROATE_ROLE_RECIPIENT,
+    ROATE_ROLE_CONTENT,
+    ROATE_ROLE_FORCE,
+    ROATE_ROLE_ORIGIN,
+    ROATE_ROLE_LOCUS,
+    ROATE_ROLE_DIRECTION,
+    ROATE_ROLE_POSSESSOR,
+    ROATE_ROLE_BENEFICIARY,
+    ROATE_ROLE_STIMULUS,
+    ROATE_ROLE_COUNT
+} RoateRole;
+
+/* Arrangement kinds */
+typedef enum {
+    ROATE_ARR_SPATIAL = 0,
+    ROATE_ARR_COGNITIVE,
+    ROATE_ARR_LOGICAL,
     ROATE_ARR_COUNT
 } RoateArrangementKind;
+
+/* Frame types (High ROATE must be able to mark these) */
+typedef enum {
+    ROATE_FRAME_NONE = 0,         /* plain assertion; still explicit in High */
+    ROATE_FRAME_IMPERATIVE,
+    ROATE_FRAME_INTERROGATIVE,
+    ROATE_FRAME_EVIDENTIAL,       /* pairs with evidential value */
+    ROATE_FRAME_SPATIOTEMPORAL,   /* now, away, during, before, … */
+    ROATE_FRAME_CLAIM,            /* residual / confidence / source */
+    ROATE_FRAME_COUNT
+} RoateFrame;
+
+/* Evidential / claim-status values (attach to FRAME_EVIDENTIAL or FRAME_CLAIM) */
+typedef enum {
+    ROATE_EVID_DIRECT = 0,
+    ROATE_EVID_INFERRED,
+    ROATE_EVID_REPORTED,
+    ROATE_EVID_HYPOTHESIZED,
+    ROATE_EVID_UNKNOWN,
+    ROATE_EVID_COUNT
+} RoateEvidential;
 
 #ifdef __cplusplus
 }
