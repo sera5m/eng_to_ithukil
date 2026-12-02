@@ -1,15 +1,16 @@
-# TODO — Ithkuil extension path
+# TODO — ROATE expansion path
 
 Working list from 2026-12-01.
 
-**Overall goal:** English (standard) weights from an LLM (~32B param) → Ithkuil (5b) → concept-graph-memetic (ikitaku2 thought/knowledge structure).
+**Overall goal:** English (standard) weights from an LLM (~32B param) → ROATE (explicit roles, has-attribute, property modes) → concept-graph-memetic (ikitaku2 thought/knowledge structure).
 
-1. Seeing how to extend New Ithkuil (Ithkuil 4).
-2. Extending Ithkuil 4 and considering how to implement the features ROATE and our new observations had that Ithkuil did not. Also check what the original developer intended for version 5, and whether those changes help us.
-3. Establish Ithkuil 5b: our version.
-4. Ripping existing tools into the repo to be able to convert Ithkuil 5b to English. Probably best treated as a research step first.
+1. Expand ROATE free-atom inventory with Ithkuil-inspired semantic roles and explicit attachment (see roate_pos.h).
+2. Stress-test the descriptor / execution-context split and verb BE/DO directionality on technical English.
+3. Add remaining evidential and math atoms as first-class states.
+4. Research existing tools for structured emission (category choices → composed form) that can target the ROATE atom set.
+5. Map the resulting edge kinds directly onto ikitaku2 graph edges.
 
 Notes:
-- Prefer minimal extension over parallel inventory.
-- Document any new roots/affixes here.
-- Conversion tools should expose structured category choices, not free generation.
+- Prefer free sequencing of atoms over morphological slot packing.
+- Role marking and has-attribute stay visible.
+- Document new atoms in ROATE_SPEC_STATES.md and the enum header.
