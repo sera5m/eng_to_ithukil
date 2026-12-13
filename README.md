@@ -9,6 +9,7 @@ Status: High ROATE atom inventory + construction patterns locked. Theory only.
 See:
 - [ROATE_SPEC_STATES.md](ROATE_SPEC_STATES.md) — closed atom inventory
 - [ROATE_CONSTRUCTIONS.md](ROATE_CONSTRUCTIONS.md) — how every base type is built
+- [BRAIN_CONTEXT_AND_NOUNS.md](BRAIN_CONTEXT_AND_NOUNS.md) — context wrapping and nouns as category + attribute aliases
 - [roate_pos.h](roate_pos.h) — C enums
 - [THEORY.md](THEORY.md) — earlier mapping notes
 - [PIPELINE.md](PIPELINE.md) — extraction → expansion → projection
